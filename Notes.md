@@ -504,7 +504,7 @@ print(greet_user.user_1)
 #### Pre defined module
 
 Pre defined modules are the modules which comes with python eg:
-- OS
+- os
 - sys etc.
 
 #### User defined module

@@ -1,4 +1,4 @@
-# Installation setup
+# 00 Installation setup
 - Visit [python.org](https://www.python.org/)
 - click on **Download**
 - Here you will see two things:
@@ -115,7 +115,7 @@ Website: https://www.anaconda.com/docs/getting-started/miniconda/main
 > **Important:** Anaconda and Miniconda are not online Python compilers. They are tools for installing and managing local Python environments.
 
 
-# First Python Program
+# 01 First Python Program
 
 - Python files use the `.py` extension.
 - Python follows `snake_case` as the preferred naming convention for variables and functions.
@@ -140,13 +140,13 @@ Hello World!
 - A semicolon (`;`) at the end of a Python statement is optional and generally not used.
 
 
-# Functions in Python (`def`)
+## Functions in Python (`def`)
 
 - We use the `def` keyword to define a function in Python.
 - A function is a reusable block of code that performs a specific task.
 - Functions help us avoid code duplication and improve code organization.
 
-## 1. Defining and Calling a Function
+### 1. Defining and Calling a Function
 
 ```python
 # Declaring/defining a function
@@ -158,7 +158,7 @@ def function_name(param1, param2):
 function_name(arg1, arg2)
 ```
 
-### Example
+#### Example
 
 ```python
 # Function definition
@@ -320,7 +320,7 @@ Python caches compiled Byte Code for **imports** to make repeated runs faster, b
 
 
 
-# Python Virtual Machine (PVM)
+## Python Virtual Machine (PVM)
 ![PVM](./assets/pvm.png)
 
 - PVM stands for **Python Virtual Machine**.
@@ -328,14 +328,14 @@ Python caches compiled Byte Code for **imports** to make repeated runs faster, b
 - It contains an evaluation loop (also called the interpreter loop) that processes and executes bytecode instructions.
 - It is commonly associated with the Python interpreter.
 
-## 1. Bytecode
+### 1. Bytecode
 
 - Python source code is compiled into bytecode before execution.
 - Bytecode is **NOT machine code**.
 - Bytecode consists of Python-specific instructions.
 - The Python Virtual Machine executes these instructions.
 
-## 2. Python Implementations
+### 2. Python Implementations
 
 Different implementations of Python include:
 
@@ -347,7 +347,7 @@ Different implementations of Python include:
 
 **Important:** CPython is the standard implementation of Python.
 
-## 3. Python Code Execution Flow
+### 3. Python Code Execution Flow
 
 ```text
 Python Source Code (.py)
@@ -365,7 +365,7 @@ Python Source Code (.py)
         Output
 ```
 
-## 4. Important Points to Remember
+### 4. Important Points to Remember
 
 - PVM executes Python bytecode.
 - Bytecode is not native machine code.
@@ -374,9 +374,9 @@ Python Source Code (.py)
 
 ![code execution](./assets/python-code-execution.jpg)
 
-# Python Bytecode and Machine Code
+## Python Bytecode and Machine Code
 
-## 1. What is the difference between Python Bytecode and Machine Code?
+### 1. What is the difference between Python Bytecode and Machine Code?
 
 **Python Bytecode:**
 - Contains Python-specific instructions.
@@ -406,7 +406,7 @@ Python Source Code (.py)
 
 ---
 
-## 2. Why does Python convert source code into bytecode instead of executing the source code directly?
+### 2. Why does Python convert source code into bytecode instead of executing the source code directly?
 
 Python converts source code into bytecode for the following reasons:
 
@@ -453,3 +453,194 @@ Python Source Code (.py)
 "Python is generally considered an interpreted language because its bytecode is executed by the Python Virtual Machine rather than being directly executed as native machine code. However, Python also involves a compilation step in which source code is converted into bytecode before execution."
 
 **Important:** CPython, the standard Python implementation, uses this compile-and-execute approach.
+
+
+# 02 - Python Shell
+
+## 1. Python Shell
+
+Python Shell is where you write and run Python line by line.
+
+- **Windows IDLE:** Open IDLE, you get `>>>` prompt
+- **Windows Command Prompt:** type `python`
+- **MacOS and Linux:** type `python3`
+
+This is called REPL: Read, Evaluate, Print, Loop.
+
+```python
+>>> 2 + 3
+5
+>>> print("chai")
+chai
+```
+
+---
+
+## 2. Modules
+
+A module is pre-written code saved in a `.py` file, which you can reuse in another file.
+
+### Creating a Module
+
+File: `greet_user.py`
+```python
+user_1 = "Mark"
+print(user_1)
+```
+
+File: `main.py`
+```python
+import greet_user
+print(greet_user.user_1)
+# Output: 
+# Mark
+# Mark
+```
+
+### Type of Module
+- Pre defined module 
+- User defined module
+
+#### Pre defined module
+
+Pre defined modules are the modules which comes with python eg:
+- OS
+- sys etc.
+
+#### User defined module
+User defined modules are created by user.
+
+File: `greet_user.py`
+```python
+user_1 = "Mark"
+print(user_1)
+```
+
+File: `main.py`
+```python
+import greet_user
+print(greet_user.user_1)
+# Output: 
+# Mark
+# Mark
+```
+
+
+### Reloading a Module
+
+If you edit a module after importing it, Python will still use the old version. You have to reload it.
+
+```python
+from importlib import reload
+import greet_user
+
+# After you edit and save greet_user.py
+reload(greet_user)
+print(greet_user.user_1)
+# Output: 'Mark'
+```
+
+When you import `main`, Python shows where it found it:
+
+```python
+<module 'main' from 'D:\\Shiv Singh\\THE Python\\02 python shell\\main.py'>
+```
+
+### Built-in Modules
+
+These are modules already given by Python, you just have to import them.
+
+#### a) `os` Module - Talks to Your Operating System
+
+```python
+import os
+os.getcwd()
+```
+
+`getcwd()` = get current working directory. It tells which folder Python is currently working in.
+
+#### b) `sys` Module - Talks to Your Python System
+
+```python
+import sys
+sys.platform
+```
+
+Output depends on your OS:
+
+- Windows: `win32`
+- MacOS: `darwin`
+- Linux: `linux`
+
+---
+
+## 3. Errors
+
+### a) NameError
+
+```python
+print(tea)
+```
+
+```
+NameError: name 'tea' is not defined
+```
+
+**Meaning:** You used a variable that was never created.
+
+**Fix:** Define before you use.
+
+```python
+tea = "masala chai"
+print(tea)
+```
+
+### b) IndentationError
+
+```python
+for c in "chai":
+print(c)
+```
+
+```
+IndentationError: expected an indented block after 'for' statement on line 1
+```
+
+**Meaning:** After `for`, Python expected indented code, but you gave it without space.
+
+**Fix:** Use indentation (4 spaces).
+
+```python
+for c in "chai":
+    print(c)
+```
+
+Output:
+
+```
+c
+h
+a
+i
+```
+
+Here `c` takes one character at a time from `"chai"`.
+
+### c) AttributeError
+
+```python
+import greet_user
+print(greet_user.user_1)
+```
+
+```
+AttributeError: module 'greet_user' has no attribute 'user_1'
+```
+
+**Meaning:** The module `greet_user` does NOT have anything named `user_1`.
+
+**Common reasons:**
+
+1. Spelling mistake, like `user_1` or `User1`
+2. You added `user1` in file but forgot to save
+3. Python loaded old version, you need `reload(greet_user)`

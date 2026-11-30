@@ -644,3 +644,60 @@ AttributeError: module 'greet_user' has no attribute 'user_1'
 1. Spelling mistake, like `user_1` or `User1`
 2. You added `user1` in file but forgot to save
 3. Python loaded old version, you need `reload(greet_user)`
+
+# 03 - Mutable and Immutable
+- In Python: **variables don't hold values, they hold references to objects**.
+
+- **Mutable**:
+    - **Can be changed in place, same object stays same**.
+    - `List`, `Set`, `Dictionary`, `ByteArray` and `Array`
+- **Immutable**:
+    - **Cannot be changed in place, you have to create a new object**.
+    - `Integers`, `Floating-point numbers`, `Boolean`, `Strings`, `Tuples`, `Frozen set` and `Bytes`.
+
+![Mutable and Immutable](/assets/Mutable%20and%20Immutable.png)
+
+> In Python, everything is an object. Even 10 and 'Shiv Singh' are objects living in memory. A variable is just a name tag pointing to one of those objects.
+
+- In memory it first creates object of value.
+- Then give the reference of object to variable.
+```python
+user_name = 'Shiv Singh' 
+# 1.Creates an object 'Shiv Singh' in memory. 
+# 2.Makes user_name point to it
+
+# print(user_name)
+
+user_name = 'Ashutosh'
+# Strings are immutable, so Python cannot change 'Shiv Singh' into 'Ashutosh'.
+# Instead it:
+    # 1. Creates a new object 'Ashutosh' in memory
+    # 2. Moves the user_name tag to point to the new object
+    # 3. The old 'Shiv Singh' object is left alone, and later cleaned up if no one points to it
+print(user_name)
+
+x = 10
+# 1. x = 10 -> x points to object 10
+y = x
+# 2. y = x -> y also points to object 10
+print(x, y)
+x = 15
+# 3. x = 15 -> x moves to a new object 15, because ints are immutable. y is still pointing to 10.
+print(x, y)
+```
+
+```py
+a = [1, 2, 3]
+b = a
+
+a.append(4)
+print(a) # [1, 2, 3, 4]
+print(b) # [1, 2, 3, 4] <- b ALSO changed!
+```
+
+## Why? Lists are mutable.
+`b` = `a` makes both point to the same list object. `append()` changes that object in place, it doesn't create a new one. So both names see the change.
+
+> Immutable: Reassignment creates a new object.
+
+>Mutable: Mutation changes the same object.

@@ -701,3 +701,115 @@ print(b) # [1, 2, 3, 4] <- b ALSO changed!
 > Immutable: Reassignment creates a new object.
 
 >Mutable: Mutation changes the same object.
+
+
+# 04 - Data Types / Object Types
+
+> Everything in Python is an object, and each type has different rules for mutability, indexing, and use.
+
+- Number : 134, 3.14, 3+4j, 0b111, Decimal(), Fraction()
+- String : 'spam', "Bob's", b'a\x01c, u'sp\xc4m (Normal string, string with quote inside, bytes string, unicode string)
+- List : [1, [2, 4, 'six'], 4.5], list(range(10))
+- Tuple : (1, 'spam', 4, 'U'), tuple('spam'), namedtuple
+- Dictionary : {'food': 'spam', 'taste': 'yum'}, dict(hours=10)
+- Set : set('abc'), {'a', 'b', 'c'}
+- File : open('egg.txt'), open(r'C:\ham.bin', 'wb')
+- Boolean : True, False
+- None : None
+- Function, modules, classes
+
+- Advance : Decorators, Generators, Iterators, MetaProgramming
+
+```py
+# number
+print(12 + 13)
+print(1.2 + 3.1)
+print(2 + 1.0) # if any one operand is decimal number then result will be decimal number
+print(2 ** 3) # `**` gives the power
+
+import math # math library gives some predefine methods and properties like `pi`
+print(math.pi)
+
+import random # random library provide buitin methods
+print(random.random()) # random float between 0.0 and 1.0
+
+print(random.choice([1, 2, 3, 4])) # it gives the one random element from the list
+
+# String
+
+username = "Procoders"
+
+print(len(username)) # gives the length of string
+
+print(username[0])
+
+# username[0] = 'A' # can not update string because strings are immutable it will give `TypeError: 'str' object does not support item assignment`
+
+print(username[-1]) # when you give negative index it start counting from last index
+
+print(username[1:3]) # it starts from 1st index goes to lastIndex-1
+
+print(dir(username))
+
+
+# list - Mutable, Ordered
+
+mylist = [1, 2, 3]
+print(mylist) # print entire list
+print(len(mylist)) # gives length of list
+print(mylist[2]) # gives the element at 2 index
+mylist[0] = 99     # This WORKS. Lists can be changed, unlike strings/tuples
+
+# dictionary - Key : Value
+
+mydict = {'name':'Shiv', 'age': 23}
+
+print(mydict)
+print(mydict['name'])
+
+# print(mydict['names']) # if key is not present it will throw `KeyError: 'names'`
+# KeyError, because 'names' key doesn't exist
+# Safer way: print(mydict.get('names')) -> returns None instead of crashing
+
+# tuple
+
+mytuple = (1, 2, 3)
+print(mytuple[0])
+# mytuple[0] = 99  # ERROR! Tuples are immutable like strings
+
+```
+> **One rule that ties it all together** : If you need to change it later, use a `list`, `dict`, or `set`. If it should never change, use a `tuple` or `string`.
+
+## Comments in Python
+### 1. Single-line comments
+- Start with `#`. Everything after it on that line is ignored.
+    ```python
+    # This calculates the total price with tax
+    total = price + (price * 0.18)
+
+    print(total)  # You can also put a comment after code
+    ```
+### 2. Multi-line comments
+- Python doesn't have a dedicated multi-line comment syntax like `/* */`, so you just use multiple `#` lines:
+    ```python
+    # This function is a bit tricky because
+    # the API returns dates in two different formats,
+    # so we normalize them before comparing.
+    def get_date():
+        ...
+    ```
+### 3. Docstrings (the "official" multi-line comment)
+- Triple quotes `""" """` or `''' '''` create a string, but when placed as the `first line` inside a `function`, `class`, or `module`, Python treats it as `documentation`. It's `not ignored completely`, it's `stored` and you can access it with `help()`.
+    ```python
+    def add(a, b):
+        """Add two numbers and return the result."""
+        return a + b
+    ```
+- People also use triple quotes for a block comment, but technically it's just an unused string:
+
+    ```py
+        """
+        This is a temporary block
+        I'm disabling for testing
+        """
+    ```
